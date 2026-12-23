@@ -1,4 +1,4 @@
-```python
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -93,24 +93,8 @@ h1,h2,h3,h4,p,label,span {
     background: transparent;
 }
 
-.hero {
-    padding: 45px 20px;
-    text-align: center;
-    border-radius: 25px;
-    background: linear-gradient(120deg,#1d4ed8,#0891b2,#7c3aed);
-    background-size: 200% 200%;
-    animation: gradientMove 6s ease infinite;
-    box-shadow: 0 0 35px rgba(6,182,212,.25);
-}
-
-.hero h1 {
-    font-size: 42px;
-    font-weight: 900;
-}
-
-.hero p {
-    font-size: 18px;
-    color: #e0f2fe;
+hr {
+    border-color: #334155;
 }
 
 @keyframes gradientMove {
@@ -134,85 +118,22 @@ h1,h2,h3,h4,p,label,span {
     50% {text-shadow: 0 0 30px #38bdf8,0 0 45px #2563eb;}
 }
 
-.credit-card {
-    margin-top: 80px;
-    padding: 55px 20px;
-    border-radius: 30px;
-    background: linear-gradient(135deg,#172a49,#111827);
-    border: 1px solid rgba(56,189,248,.4);
-    animation: floatCard 6s ease-in-out infinite,
-               glow 4s infinite;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.developer-icon {
-    font-size: 65px;
-}
-
-.developer-label {
-    font-size: 20px;
-    color: #94a3b8;
-    letter-spacing: 4px;
-    margin-top: 10px;
-}
-
-.name {
-    font-size: 55px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    color: white;
-    animation: textGlow 3s infinite;
-    margin: 15px 0;
-}
-
-.role {
-    font-size: 25px;
-    font-weight: 600;
-    color: #e2e8f0;
-}
-
-.tag {
-    margin-top: 22px;
-    font-size: 18px;
-    color: #38bdf8;
-}
-
-.line {
-    width: 200px;
-    height: 4px;
-    margin: 20px auto;
-    background: linear-gradient(90deg,#38bdf8,#2563eb,#06b6d4);
-    border-radius: 20px;
-}
-
-.footerText {
-    margin-top: 30px;
-    color: #cbd5e1;
-    font-size: 16px;
-}
-
-hr {
-    border-color: #334155;
-}
-
 @media(max-width:768px) {
-    .name {
-        font-size: 32px;
-        letter-spacing: 2px;
+    .hero-title {
+        font-size: 28px !important;
     }
 
-    .role {
-        font-size: 19px;
+    .developer-name {
+        font-size: 32px !important;
+        letter-spacing: 2px !important;
     }
 
-    .hero h1 {
-        font-size: 28px;
+    .developer-role {
+        font-size: 19px !important;
     }
 
     .credit-card {
-        padding: 30px 15px;
+        padding: 30px 15px !important;
     }
 }
 
@@ -301,13 +222,52 @@ with st.sidebar:
 # =====================================================
 
 st.markdown("""
-<div class="hero">
+<style>
 
-    <h1>❤️ Heart Disease Prediction AI</h1>
+.hero-container {
+    padding: 50px 20px;
+    text-align: center;
+    border-radius: 25px;
+    background: linear-gradient(
+        120deg,
+        #1d4ed8,
+        #0891b2,
+        #7c3aed
+    );
+    background-size: 200% 200%;
+    animation: gradientMove 6s ease infinite;
+    box-shadow: 0 0 35px rgba(6,182,212,.3);
+    margin-bottom: 25px;
+}
 
-    <p>Machine Learning Based Clinical Decision Support System</p>
+.hero-container .hero-title {
+    color: white !important;
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 18px;
+}
 
-    <p>Predict Heart Disease Risk with Artificial Intelligence</p>
+.hero-container .hero-subtitle {
+    color: #e0f2fe !important;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+</style>
+
+<div class="hero-container">
+
+    <h1 class="hero-title">
+        ❤️ Heart Disease Prediction AI
+    </h1>
+
+    <p class="hero-subtitle">
+        Machine Learning Based Clinical Decision Support System
+    </p>
+
+    <p class="hero-subtitle">
+        Predict Heart Disease Risk with Artificial Intelligence
+    </p>
 
 </div>
 """, unsafe_allow_html=True)
@@ -315,13 +275,11 @@ st.markdown("""
 st.write("")
 
 
-
-
 # =====================================================
-# 8. APPLICATION TABS
+# 7. APPLICATION TABS
 # =====================================================
 
-tab1,tab2,tab3 = st.tabs([
+tab1, tab2, tab3 = st.tabs([
     "🔍 Prediction",
     "📊 Model Information",
     "ℹ️ About Project"
@@ -338,69 +296,69 @@ with tab1:
 
     st.write("Enter patient medical information below.")
 
-    col1,col2 = st.columns(2)
+    col1, col2 = st.columns(2)
 
     with col1:
 
         age = st.number_input(
-            "Age",20,100,50
+            "Age", 20, 100, 50
         )
 
         sex = st.selectbox(
-            "Sex",["Female","Male"]
+            "Sex", ["Female", "Male"]
         )
 
         trestbps = st.number_input(
-            "Resting Blood Pressure",80,250,120
+            "Resting Blood Pressure", 80, 250, 120
         )
 
         chol = st.number_input(
-            "Cholesterol",100,600,200
+            "Cholesterol", 100, 600, 200
         )
 
         fbs = st.selectbox(
-            "Fasting Blood Sugar > 120",[0,1]
+            "Fasting Blood Sugar > 120", [0, 1]
         )
 
         thalach = st.number_input(
-            "Maximum Heart Rate",60,220,150
+            "Maximum Heart Rate", 60, 220, 150
         )
 
     with col2:
 
         exang = st.selectbox(
-            "Exercise Induced Angina",[0,1]
+            "Exercise Induced Angina", [0, 1]
         )
 
         oldpeak = st.number_input(
-            "Old Peak",0.0,10.0,1.0
+            "Old Peak", 0.0, 10.0, 1.0
         )
 
         ca = st.selectbox(
-            "Number of Major Vessels",[0,1,2,3]
+            "Number of Major Vessels", [0, 1, 2, 3]
         )
 
         cp = st.selectbox(
-            "Chest Pain Type",[0,1,2,3]
+            "Chest Pain Type", [0, 1, 2, 3]
         )
 
         restecg = st.selectbox(
-            "Rest ECG",[0,1,2]
+            "Rest ECG", [0, 1, 2]
         )
 
         slope = st.selectbox(
-            "Slope",[0,1,2]
+            "Slope", [0, 1, 2]
         )
 
         thal = st.selectbox(
-            "Thal",[0,1,2,3]
+            "Thal", [0, 1, 2, 3]
         )
 
     st.markdown("---")
 
 
     # =================================================
-    # 9. PREDICTION
+    # 8. PREDICTION
     # =================================================
 
     if st.button("🔍 Analyze Patient & Predict"):
@@ -434,20 +392,20 @@ with tab1:
 
         input_data = pd.DataFrame([{
 
-            "age":age,
-            "sex":int(sex == "Male"),
-            "trestbps":trestbps,
-            "chol":chol,
-            "fbs":fbs,
-            "thalach":thalach,
-            "exang":exang,
-            "oldpeak":oldpeak,
-            "ca":ca,
+            "age": age,
+            "sex": int(sex == "Male"),
+            "trestbps": trestbps,
+            "chol": chol,
+            "fbs": fbs,
+            "thalach": thalach,
+            "exang": exang,
+            "oldpeak": oldpeak,
+            "ca": ca,
 
             **input_values,
 
-            "chol_bp_ratio":chol_bp_ratio,
-            "heart_rate_age_ratio":heart_rate_age_ratio
+            "chol_bp_ratio": chol_bp_ratio,
+            "heart_rate_age_ratio": heart_rate_age_ratio
 
         }])
 
@@ -471,7 +429,7 @@ with tab1:
 
                 input_data = input_data[expected_features]
 
-            elif hasattr(model,"n_features_in_"):
+            elif hasattr(model, "n_features_in_"):
 
                 if input_data.shape[1] != model.n_features_in_:
                     raise ValueError("Incorrect feature count.")
@@ -482,7 +440,7 @@ with tab1:
 
                 prediction = model.predict(input_data)
 
-                if not hasattr(model,"predict_proba"):
+                if not hasattr(model, "predict_proba"):
                     raise AttributeError(
                         "Model does not support predict_proba."
                     )
@@ -510,14 +468,14 @@ with tab1:
 
 
         # =================================================
-        # 10. RESULTS
+        # 9. RESULTS
         # =================================================
 
         st.markdown("---")
 
         st.header("📊 Prediction Results")
 
-        c1,c2 = st.columns(2)
+        c1, c2 = st.columns(2)
 
         c1.metric(
             "Healthy",
@@ -557,15 +515,15 @@ with tab1:
             go.Indicator(
                 mode="gauge+number",
                 value=heart_probability,
-                number={"suffix":"%"},
-                title={"text":"Model Predicted Probability"},
+                number={"suffix": "%"},
+                title={"text": "Model Predicted Probability"},
                 gauge={
-                    "axis":{"range":[0,100]},
-                    "bar":{"color":"#06b6d4"},
-                    "steps":[
-                        {"range":[0,30],"color":"#14532d"},
-                        {"range":[30,70],"color":"#854d0e"},
-                        {"range":[70,100],"color":"#7f1d1d"}
+                    "axis": {"range": [0, 100]},
+                    "bar": {"color": "#06b6d4"},
+                    "steps": [
+                        {"range": [0, 30], "color": "#14532d"},
+                        {"range": [30, 70], "color": "#854d0e"},
+                        {"range": [70, 100], "color": "#7f1d1d"}
                     ]
                 }
             )
@@ -589,7 +547,7 @@ with tab1:
         st.subheader("Probability Distribution")
 
         pie = px.pie(
-            names=["Healthy","Heart Disease"],
+            names=["Healthy", "Heart Disease"],
             values=[
                 healthy_probability,
                 heart_probability
@@ -624,10 +582,10 @@ with tab1:
 
         radar_values = [
             age,
-            trestbps/250*100,
-            chol/600*100,
-            thalach/220*100,
-            oldpeak/10*100
+            trestbps / 250 * 100,
+            chol / 600 * 100,
+            thalach / 220 * 100,
+            oldpeak / 10 * 100
         ]
 
         radar = go.Figure()
@@ -645,7 +603,7 @@ with tab1:
             polar=dict(
                 radialaxis=dict(
                     visible=True,
-                    range=[0,100]
+                    range=[0, 100]
                 )
             ),
             paper_bgcolor="rgba(0,0,0,0)",
@@ -664,8 +622,8 @@ with tab1:
         st.subheader("Patient Data Overview")
 
         bar_data = pd.DataFrame({
-            "Feature":radar_categories,
-            "Normalized Value (%)":radar_values
+            "Feature": radar_categories,
+            "Normalized Value (%)": radar_values
         })
 
         bar = px.bar(
@@ -694,12 +652,12 @@ with tab1:
 
         st.subheader("👤 Patient Summary")
 
-        s1,s2,s3,s4 = st.columns(4)
+        s1, s2, s3, s4 = st.columns(4)
 
-        s1.metric("Age",age)
-        s2.metric("Heart Rate",thalach)
-        s3.metric("Blood Pressure",trestbps)
-        s4.metric("Cholesterol",chol)
+        s1.metric("Age", age)
+        s2.metric("Heart Rate", thalach)
+        s3.metric("Blood Pressure", trestbps)
+        s4.metric("Cholesterol", chol)
 
 
         # HEALTH RECOMMENDATIONS
@@ -734,13 +692,13 @@ with tab2:
 
     st.success(f"Currently Loaded Model: {MODEL_NAME}")
 
-    c1,c2,c3 = st.columns(3)
+    c1, c2, c3 = st.columns(3)
 
-    c1.metric("Algorithm",MODEL_NAME)
+    c1.metric("Algorithm", MODEL_NAME)
 
     c2.metric(
         "Input Features",
-        getattr(model,"n_features_in_","N/A")
+        getattr(model, "n_features_in_", "N/A")
     )
 
     c3.metric(
@@ -752,13 +710,13 @@ with tab2:
 
     st.subheader("Model Parameters")
 
-    if hasattr(model,"get_params"):
+    if hasattr(model, "get_params"):
 
         parameters = model.get_params()
 
         parameter_df = pd.DataFrame(
             list(parameters.items()),
-            columns=["Parameter","Value"]
+            columns=["Parameter", "Value"]
         )
 
         st.dataframe(
@@ -775,7 +733,7 @@ with tab2:
 
         st.dataframe(
             pd.DataFrame({
-                "Feature":list(MODEL_FEATURES)
+                "Feature": list(MODEL_FEATURES)
             }),
             use_container_width=True,
             hide_index=True
@@ -838,10 +796,73 @@ with tab3:
 
 
 # =====================================================
-# 11. ANIMATED FOOTER
+# 10. ANIMATED FOOTER
 # =====================================================
 
 st.markdown("""
+<style>
+
+.credit-card {
+    margin-top: 80px;
+    padding: 55px 20px;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#172a49,#111827);
+    border: 1px solid rgba(56,189,248,.4);
+    animation: floatCard 6s ease-in-out infinite,
+               glow 4s infinite;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.developer-icon {
+    font-size: 65px;
+}
+
+.developer-label {
+    font-size: 20px;
+    color: #94a3b8;
+    letter-spacing: 4px;
+    margin-top: 10px;
+}
+
+.developer-name {
+    font-size: 55px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: white;
+    animation: textGlow 3s infinite;
+    margin: 15px 0;
+}
+
+.developer-role {
+    font-size: 25px;
+    font-weight: 600;
+    color: #e2e8f0;
+}
+
+.footer-tag {
+    margin-top: 22px;
+    font-size: 18px;
+    color: #38bdf8;
+}
+
+.footer-line {
+    width: 200px;
+    height: 4px;
+    margin: 20px auto;
+    background: linear-gradient(90deg,#38bdf8,#2563eb,#06b6d4);
+    border-radius: 20px;
+}
+
+.footer-text {
+    margin-top: 30px;
+    color: #cbd5e1;
+    font-size: 16px;
+}
+
+</style>
+
 <div class="credit-card">
 
     <div class="developer-icon">👨‍💻</div>
@@ -850,25 +871,25 @@ st.markdown("""
         DEVELOPED BY
     </div>
 
-    <div class="line"></div>
+    <div class="footer-line"></div>
 
-    <div class="name">
+    <div class="developer-name">
         AMR MAHMOUD
     </div>
 
-    <div class="role">
+    <div class="developer-role">
         ⚙️ Mechatronics Engineer
     </div>
 
-    <div class="tag">
+    <div class="footer-tag">
         🤖 Artificial Intelligence • Machine Learning • Deep Learning
     </div>
 
-    <div class="tag">
+    <div class="footer-tag">
         👁️ Computer Vision • NLP • Streamlit • Python
     </div>
 
-    <div class="footerText">
+    <div class="footer-text">
         ❤️ Crafted with Passion & Innovation ❤️
         <br><br>
         © 2026 Heart Disease Prediction AI
@@ -876,4 +897,3 @@ st.markdown("""
 
 </div>
 """, unsafe_allow_html=True)
-```

@@ -22,9 +22,9 @@ st.set_page_config(
 # 2. MODEL PATH
 # =====================================================
 
-MODEL_PATH = Path(
-    r"D:\Ai_ADiploma\Heart_Disease_Project\heart_model.pkl"
-)
+# Automatically locate the model in the same folder as app.py
+
+MODEL_PATH = Path(__file__).parent / "heart_model.pkl"
 
 
 # =====================================================
@@ -450,21 +450,13 @@ with tab1:
         input_data = pd.DataFrame([{
 
             "age": age,
-
             "sex": 1 if sex == "Male" else 0,
-
             "trestbps": trestbps,
-
             "chol": chol,
-
             "fbs": fbs,
-
             "thalach": thalach,
-
             "exang": exang,
-
             "oldpeak": oldpeak,
-
             "ca": ca,
 
             "cp_1": cp_1,
@@ -482,7 +474,6 @@ with tab1:
             "thal_3": thal_3,
 
             "chol_bp_ratio": chol_bp_ratio,
-
             "heart_rate_age_ratio": heart_rate_age_ratio
 
         }])
@@ -538,7 +529,6 @@ with tab1:
                     )
 
                 heart_index = classes.index(1)
-
                 healthy_index = classes.index(0)
 
                 heart_probability = (
@@ -552,9 +542,7 @@ with tab1:
         except Exception as e:
 
             st.error("Prediction failed.")
-
             st.exception(e)
-
             st.stop()
 
 
@@ -763,11 +751,8 @@ with tab1:
         s1, s2, s3, s4 = st.columns(4)
 
         s1.metric("Age", age)
-
         s2.metric("Heart Rate", thalach)
-
         s3.metric("Blood Pressure", trestbps)
-
         s4.metric("Cholesterol", chol)
 
 

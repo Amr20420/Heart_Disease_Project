@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -5,624 +6,493 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 
-# =========================
-# Page Configuration
-# =========================
+# =====================================================
+# 1. PAGE CONFIGURATION
+# =====================================================
 
 st.set_page_config(
-    page_title="Heart Disease Prediction",
+    page_title="Heart Disease Prediction AI",
     page_icon="❤️",
     layout="wide"
 )
 
-st.markdown("""
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+# =====================================================
+# 2. CUSTOM CSS
+# =====================================================
+
+st.markdown("""
 <style>
 
-.icon-red{
-color:#ff4b4b;
-font-size:35px;
-margin-right:10px;
+/* Main Background */
+
+.stApp {
+    background: linear-gradient(135deg, #0f172a, #172554, #0f172a);
 }
 
-.icon-blue{
-color:#2196F3;
-font-size:35px;
-margin-right:10px;
+/* General Text */
+
+h1, h2, h3, h4, p, label {
+    color: white !important;
 }
 
-.icon-green{
-color:#00C853;
-font-size:35px;
-margin-right:10px;
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: #111827;
 }
 
-.icon-orange{
-color:#FF9800;
-font-size:35px;
-margin-right:10px;
+/* Metrics */
+
+[data-testid="stMetric"] {
+    background: #1e293b;
+    padding: 18px;
+    border-radius: 15px;
+    border: 1px solid #334155;
 }
 
-.title{
-font-size:40px;
-font-weight:bold;
-color:#E63946;
+/* Buttons */
+
+.stButton > button {
+    width: 100%;
+    height: 55px;
+    border-radius: 12px;
+    border: none;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #2563eb, #06b6d4);
+    transition: 0.3s;
 }
 
-.subtitle{
-font-size:28px;
-font-weight:bold;
-color:#1D3557;
+.stButton > button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 20px #06b6d4;
+}
+
+/* Header */
+
+.hero {
+    padding: 35px;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #1d4ed8, #0891b2, #7c3aed);
+    background-size: 200% 200%;
+    animation: gradientMove 6s ease infinite;
+    box-shadow: 0 0 25px rgba(6, 182, 212, 0.3);
+}
+
+.hero h1 {
+    color: white !important;
+    font-size: 40px;
+}
+
+.hero p {
+    color: #e0f2fe !important;
+    font-size: 18px;
+}
+
+/* Footer Animation */
+
+.footer-box {
+    margin-top: 30px;
+    padding: 35px 15px;
+    text-align: center;
+    border-radius: 20px;
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #1d4ed8,
+        #7c3aed,
+        #0891b2
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 8s ease infinite;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 25px rgba(59,130,246,0.35);
+}
+
+.footer-heart {
+    font-size: 35px;
+    display: inline-block;
+    animation: heartbeat 1.3s infinite;
+}
+
+.footer-name {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 10px #67e8f9, 0 0 20px #3b82f6;
+    animation: floatName 3s ease-in-out infinite;
+}
+
+.footer-subtitle {
+    color: #bae6fd !important;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.footer-tech {
+    color: white !important;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.2); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes floatName {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Divider */
+
+hr {
+    border-color: #334155;
 }
 
 </style>
 """, unsafe_allow_html=True)
-# =========================
-# CSS Styling
-# =========================
-
-st.markdown("""
-<style>
-
-.stApp{
-background:#0f172a;
-}
-
-h1,h2,h3,h4{
-color:white;
-}
-
-p,label{
-color:white;
-}
-
-[data-testid="stSidebar"]{
-background:#1e293b;
-}
-
-[data-testid="metric-container"]{
-background:#1e293b;
-border-radius:15px;
-padding:15px;
-border:1px solid #334155;
-}
-
-.stButton>button{
-width:100%;
-height:55px;
-border-radius:12px;
-border:none;
-background:linear-gradient(90deg,#2563eb,#06b6d4);
-color:white;
-font-size:20px;
-font-weight:bold;
-transition:0.3s;
-}
-
-.stButton>button:hover{
-transform:scale(1.03);
-background:linear-gradient(90deg,#1d4ed8,#0891b2);
-}
-
-div[data-testid="stMetric"]{
-background:#1e293b;
-padding:20px;
-border-radius:15px;
-}
-
-</style>
-""",unsafe_allow_html=True)
 
 
+# =====================================================
+# 3. LOAD MACHINE LEARNING MODEL
+# =====================================================
 
-# =========================
-# Load Model
-# =========================
-
-model = joblib.load(
-    "heart_model.pkl"
-)
-
+@st.cache_resource
+def load_model():
+    return joblib.load("heart_model.pkl")
 
 
-# =========================
-# Sidebar
-# =========================
+try:
+    model = load_model()
+
+except Exception as e:
+    st.error("Unable to load the model. Check heart_model.pkl.")
+    st.exception(e)
+    st.stop()
+
+
+# =====================================================
+# 4. SIDEBAR
+# =====================================================
 
 with st.sidebar:
 
-    st.markdown("""
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-
-.icon-red{
-color:#ff4b4b;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-blue{
-color:#2196F3;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-green{
-color:#00C853;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-orange{
-color:#FF9800;
-font-size:35px;
-margin-right:10px;
-}
-
-.title{
-font-size:40px;
-font-weight:bold;
-color:#E63946;
-}
-
-.subtitle{
-font-size:28px;
-font-weight:bold;
-color:#1D3557;
-}
-
-</style>
-""", unsafe_allow_html=True)
     st.title("❤️ Heart AI")
 
+    st.markdown("---")
+
+    st.subheader("About Project")
 
     st.write(
-    """
-    ### About Project
-
-    AI system that predicts
-    heart disease risk using
-    Machine Learning.
-    """
+        """
+        An AI-powered system that predicts
+        heart disease risk using Machine Learning.
+        """
     )
 
+    st.markdown("---")
 
-    st.divider()
+    st.success("Model: Decision Tree Classifier")
 
+    st.info("Dataset: Heart Disease Dataset")
 
-    st.success(
-        "Model: Decision Tree Classifier"
-    )
+    st.markdown("---")
 
+    st.subheader("Main Features")
 
-    st.info(
-        "Dataset: Heart Disease Dataset"
-    )
-
-
-    st.write(
-    """
-    ### Main Features
-
+    st.write("""
     - Age
     - Blood Pressure
     - Cholesterol
     - Heart Rate
-    - ECG
     - Chest Pain
+    - ECG
     - Thalassemia
+    """)
 
-    """
-    )
+    st.markdown("---")
+
+    st.caption("Developed with Python & Streamlit")
 
 
+# =====================================================
+# 5. HEADER
+# =====================================================
 
-# =========================
-# Header
-# =========================
 st.markdown("""
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<div class="hero">
 
-<style>
+    <h1>❤️ Heart Disease Prediction AI</h1>
 
-.icon-red{
-color:#ff4b4b;
-font-size:35px;
-margin-right:10px;
-}
+    <p>
+        Machine Learning Based Clinical Decision Support System
+    </p>
 
-.icon-blue{
-color:#2196F3;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-green{
-color:#00C853;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-orange{
-color:#FF9800;
-font-size:35px;
-margin-right:10px;
-}
-
-.title{
-font-size:40px;
-font-weight:bold;
-color:#E63946;
-}
-
-.subtitle{
-font-size:28px;
-font-weight:bold;
-color:#1D3557;
-}
-
-</style>
-""", unsafe_allow_html=True)
-st.markdown(
-"<h1>❤️ Heart Disease Prediction System</h1>",
-unsafe_allow_html=True
-)
-
-
-st.image(
-"https://cdn-icons-png.flaticon.com/512/2966/2966486.png",
-width=120
-)
-st.markdown("""
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-
-.icon-red{
-color:#ff4b4b;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-blue{
-color:#2196F3;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-green{
-color:#00C853;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-orange{
-color:#FF9800;
-font-size:35px;
-margin-right:10px;
-}
-
-.title{
-font-size:40px;
-font-weight:bold;
-color:#E63946;
-}
-
-.subtitle{
-font-size:28px;
-font-weight:bold;
-color:#1D3557;
-}
-
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
-
-<div style="
-padding:30px;
-border-radius:20px;
-background:linear-gradient(90deg,#2563eb,#06b6d4);
-text-align:center;
-">
-
-<h1 style="color:white;">
-❤️ Heart Disease Prediction AI
-</h1>
-
-<h3 style="color:white;">
-Machine Learning Based Clinical Decision Support System
-</h3>
-
-<p style="color:white;font-size:20px;">
-
-Predict Heart Disease Risk with Artificial Intelligence
-
-</p>
+    <p>
+        Predict Heart Disease Risk with Artificial Intelligence
+    </p>
 
 </div>
-
-""",unsafe_allow_html=True)
-
-m1,m2,m3,m4=st.columns(4)
-
-m1.metric("Dataset","1025")
-m2.metric("Features","21")
-m3.metric("Accuracy","92.5%")
-m4.metric("Algorithm","Decision Tree")
-
-# =========================
-# Tabs
-# =========================
-
-tab1, tab2, tab3 = st.tabs(
-[
-"🔍 Prediction",
-"📊 Model Performance",
-"ℹ️ About"
-]
-)
+""", unsafe_allow_html=True)
 
 
+st.write("")
 
-# ==========================================================
-# TAB 1 Prediction
-# ==========================================================
 
+# =====================================================
+# 6. PROJECT OVERVIEW
+# =====================================================
+
+m1, m2, m3, m4 = st.columns(4)
+
+m1.metric("Dataset", "1025 Records")
+m2.metric("Features", "21")
+m3.metric("Model Accuracy", "88%")
+m4.metric("Algorithm", "Decision Tree")
+
+
+st.markdown("---")
+
+
+# =====================================================
+# 7. APPLICATION TABS
+# =====================================================
+
+tab1, tab2, tab3 = st.tabs([
+    "🔍 Prediction",
+    "📊 Model Performance",
+    "ℹ️ About Project"
+])
+
+
+# =====================================================
+# TAB 1: PREDICTION
+# =====================================================
 
 with tab1:
 
+    st.header("👨‍⚕️ Patient Information")
 
-    st.markdown("""
-<h3 class="subtitle">
-<i class="fa-solid fa-user-doctor icon-orange"></i>
-Enter Patient Information
-</h3>
-""", unsafe_allow_html=True)
+    st.write(
+        "Enter the patient's medical information below."
+    )
 
+    col1, col2 = st.columns(2)
 
-    col1,col2 = st.columns(2)
-
-
+    # -----------------------------
+    # Patient Inputs - Column 1
+    # -----------------------------
 
     with col1:
 
-
         age = st.number_input(
             "Age",
-            20,
-            100,
-            50
+            min_value=20,
+            max_value=100,
+            value=50
         )
-
 
         sex = st.selectbox(
             "Sex",
-            ["Female","Male"]
+            ["Female", "Male"]
         )
-
 
         trestbps = st.number_input(
             "Resting Blood Pressure",
-            80,
-            250,
-            120
+            min_value=80,
+            max_value=250,
+            value=120
         )
-
 
         chol = st.number_input(
             "Cholesterol",
-            100,
-            600,
-            200
+            min_value=100,
+            max_value=600,
+            value=200
         )
-
 
         fbs = st.selectbox(
-            "Fasting Blood Sugar >120",
-            [0,1]
+            "Fasting Blood Sugar > 120",
+            [0, 1]
         )
-
 
         thalach = st.number_input(
             "Maximum Heart Rate",
-            60,
-            220,
-            150
+            min_value=60,
+            max_value=220,
+            value=150
         )
 
-
-
+    # -----------------------------
+    # Patient Inputs - Column 2
+    # -----------------------------
 
     with col2:
 
-
         exang = st.selectbox(
             "Exercise Induced Angina",
-            [0,1]
+            [0, 1]
         )
-
 
         oldpeak = st.number_input(
             "Old Peak",
-            0.0,
-            10.0,
-            1.0
+            min_value=0.0,
+            max_value=10.0,
+            value=1.0
         )
-
 
         ca = st.selectbox(
             "Number of Major Vessels",
-            [0,1,2,3]
+            [0, 1, 2, 3]
         )
-
 
         cp = st.selectbox(
             "Chest Pain Type",
-            [0,1,2,3]
+            [0, 1, 2, 3]
         )
-
 
         restecg = st.selectbox(
             "Rest ECG",
-            [0,1,2]
+            [0, 1, 2]
         )
-
 
         slope = st.selectbox(
             "Slope",
-            [0,1,2]
+            [0, 1, 2]
         )
-
 
         thal = st.selectbox(
             "Thal",
-            [0,1,2,3]
+            [0, 1, 2, 3]
         )
 
 
-
-    st.divider()
-
+    st.markdown("---")
 
 
-    if st.button(
-        "🔍 Predict"
-    ):
+    # =================================================
+    # 8. PREDICTION BUTTON
+    # =================================================
 
+    if st.button("🔍 Analyze Patient & Predict"):
 
-
+        # ---------------------------------------------
         # Encoding
+        # ---------------------------------------------
+
+        cp_1 = 1 if cp == 1 else 0
+        cp_2 = 1 if cp == 2 else 0
+        cp_3 = 1 if cp == 3 else 0
+
+        restecg_1 = 1 if restecg == 1 else 0
+        restecg_2 = 1 if restecg == 2 else 0
+
+        slope_1 = 1 if slope == 1 else 0
+        slope_2 = 1 if slope == 2 else 0
+
+        thal_1 = 1 if thal == 1 else 0
+        thal_2 = 1 if thal == 2 else 0
+        thal_3 = 1 if thal == 3 else 0
 
 
-        cp_1 = 1 if cp==1 else 0
-        cp_2 = 1 if cp==2 else 0
-        cp_3 = 1 if cp==3 else 0
-
-
-        restecg_1 = 1 if restecg==1 else 0
-        restecg_2 = 1 if restecg==2 else 0
-
-
-        slope_1 = 1 if slope==1 else 0
-        slope_2 = 1 if slope==2 else 0
-
-
-        thal_1 = 1 if thal==1 else 0
-        thal_2 = 1 if thal==2 else 0
-        thal_3 = 1 if thal==3 else 0
-
-
-
+        # ---------------------------------------------
         # Feature Engineering
-
+        # ---------------------------------------------
 
         chol_bp_ratio = chol / trestbps
 
         heart_rate_age_ratio = thalach / age
 
 
+        # ---------------------------------------------
+        # Prepare Input Data
+        # ---------------------------------------------
 
-# =========================
-# Prepare Input Data
-# =========================
+        input_data = pd.DataFrame([{
 
-patient_data = {
+            "age": age,
+            "sex": 1 if sex == "Male" else 0,
+            "trestbps": trestbps,
+            "chol": chol,
+            "fbs": fbs,
+            "thalach": thalach,
+            "exang": exang,
+            "oldpeak": oldpeak,
+            "ca": ca,
 
-    "age": age,
-    "sex": 1 if sex == "Male" else 0,
-    "trestbps": trestbps,
-    "chol": chol,
-    "fbs": fbs,
-    "thalach": thalach,
-    "exang": exang,
-    "oldpeak": oldpeak,
-    "ca": ca,
+            "cp_1": cp_1,
+            "cp_2": cp_2,
+            "cp_3": cp_3,
 
-    "cp_1": cp_1,
-    "cp_2": cp_2,
-    "cp_3": cp_3,
+            "restecg_1": restecg_1,
+            "restecg_2": restecg_2,
 
-    "restecg_1": restecg_1,
-    "restecg_2": restecg_2,
+            "slope_1": slope_1,
+            "slope_2": slope_2,
 
-    "slope_1": slope_1,
-    "slope_2": slope_2,
+            "thal_1": thal_1,
+            "thal_2": thal_2,
+            "thal_3": thal_3,
 
-    "thal_1": thal_1,
-    "thal_2": thal_2,
-    "thal_3": thal_3,
-
-    "chol_bp_ratio": chol_bp_ratio,
-    "heart_rate_age_ratio": heart_rate_age_ratio
-
-}
-
-input_data = pd.DataFrame([{
-
-        'age':age,
-        'sex':1 if sex=="Male" else 0,
-        'trestbps':trestbps,
-        'chol':chol,
-        'fbs':fbs,
-        'thalach':thalach,
-        'exang':exang,
-        'oldpeak':oldpeak,
-        'ca':ca,
-
-        'cp_1':cp_1,
-        'cp_2':cp_2,
-        'cp_3':cp_3,
-
-        'restecg_1':restecg_1,
-        'restecg_2':restecg_2,
-
-        'slope_1':slope_1,
-        'slope_2':slope_2,
-
-        'thal_1':thal_1,
-        'thal_2':thal_2,
-        'thal_3':thal_3,
-
-        'chol_bp_ratio':chol_bp_ratio,
-
-        'heart_rate_age_ratio':
-        heart_rate_age_ratio
+            "chol_bp_ratio": chol_bp_ratio,
+            "heart_rate_age_ratio": heart_rate_age_ratio
 
         }])
 
 
+        # ---------------------------------------------
+        # Model Prediction
+        # ---------------------------------------------
 
-with st.spinner("Analyzing Patient Data..."):
+        with st.spinner("Analyzing Patient Data..."):
+
             prediction = model.predict(input_data)
+
             probability = model.predict_proba(input_data)
 
+            # Get the correct probability column
+            classes = list(model.classes_)
 
-            heart_probability = probability[0][1]*100
+            heart_index = classes.index(1)
+            healthy_index = classes.index(0)
 
-            healthy_probability = probability[0][0]*100
+            heart_probability = (
+                probability[0][heart_index] * 100
+            )
 
-            progress=st.progress(0)
+            healthy_probability = (
+                probability[0][healthy_index] * 100
+            )
 
-for i in range(100):
-        progress.progress(i+1)
+
+        # =================================================
+        # 9. PREDICTION RESULTS
+        # =================================================
+
+        st.markdown("---")
+
+        st.header("📊 Prediction Results")
 
 
         # Probability Cards
 
+        st.subheader("Prediction Probability")
 
-        st.subheader(
-            "Prediction Probability"
-        )
-
-
-        c1,c2 = st.columns(2)
-
+        c1, c2 = st.columns(2)
 
         with c1:
 
@@ -631,7 +501,6 @@ for i in range(100):
                 f"{healthy_probability:.2f}%"
             )
 
-
         with c2:
 
             st.metric(
@@ -639,352 +508,345 @@ for i in range(100):
                 f"{heart_probability:.2f}%"
             )
 
-        if heart_probability<30:
 
-            st.success("🟢 Low Risk")
+        # ---------------------------------------------
+        # Risk Indicator
+        # ---------------------------------------------
 
-        elif heart_probability<70:
+        if prediction[0] == 1:
 
-            st.warning("🟡 Medium Risk")
-
-        else:
-
-            st.error("🔴 High Risk")
-
-        # Gauge Chart
-
-
-        fig = go.Figure(
-
-        go.Indicator(
-
-        mode="gauge+number",
-
-        value=heart_probability,
-
-        title={
-            "text":"Heart Disease Risk %"
-        },
-
-        gauge={
-
-            "axis":{
-                "range":[0,100]
-            }
-
-        }
-
-        ))
-
-
-# Gauge Chart
-st.plotly_chart(
-    fig,
-    use_container_width=True,
-    key="prediction_gauge_unique"
-)
-
-# Pie Chart
-st.plotly_chart(
-    pie,
-    use_container_width=True,
-    key="prediction_pie_unique"
-)
-
-# Radar Chart
-st.plotly_chart(
-    radar,
-    use_container_width=True,
-    key="prediction_radar_unique"
-)
-
-# Bar Chart
-st.plotly_chart(
-    fig2,
-    use_container_width=True,
-    key="prediction_bar_unique"
-)
-
-        st.info(f"""
-
-        ### Patient Summary
-
-        👤 Age : {age}
-
-        ❤️ Heart Rate : {thalach}
-
-        🩸 Blood Pressure : {trestbps}
-
-        🧪 Cholesterol : {chol}
-
-        """)
-
-        # Result
-
-
-        if prediction[0]==1:
-
-            risk_level="High"
-
-            if heart_probability<30:
-                risk_level="Low"
-
-            elif heart_probability<70:
-                risk_level="Medium"
-
-            st.metric(
-            "Risk Level",
-            risk_level
-            )
             st.error(
-            "⚠️ High Risk of Heart Disease"
+                "⚠️ The model predicts a positive result for heart disease."
             )
-
-
-            st.warning(
-            "Consult a cardiologist for further evaluation."
-            )
-
 
         else:
-
 
             st.success(
-            "✅ Low Risk of Heart Disease"
+                "✅ The model predicts a negative result for heart disease."
             )
 
 
-            st.balloons()
+        # ---------------------------------------------
+        # Gauge Chart
+        # ---------------------------------------------
 
-st.subheader("❤️ Health Recommendations")
-st.markdown("""
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        st.subheader("❤️ Heart Disease Risk Gauge")
 
-<style>
+        gauge = go.Figure(
+            go.Indicator(
+                mode="gauge+number",
+                value=heart_probability,
+                number={"suffix": "%"},
+                title={
+                    "text": "Model Predicted Probability"
+                },
+                gauge={
+                    "axis": {
+                        "range": [0, 100]
+                    },
+                    "bar": {
+                        "color": "#06b6d4"
+                    },
+                    "steps": [
+                        {
+                            "range": [0, 30],
+                            "color": "#14532d"
+                        },
+                        {
+                            "range": [30, 70],
+                            "color": "#854d0e"
+                        },
+                        {
+                            "range": [70, 100],
+                            "color": "#7f1d1d"
+                        }
+                    ]
+                }
+            )
+        )
 
-.icon-red{
-color:#ff4b4b;
-font-size:35px;
-margin-right:10px;
-}
+        gauge.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            font_color="white",
+            height=350
+        )
 
-.icon-blue{
-color:#2196F3;
-font-size:35px;
-margin-right:10px;
-}
+        st.plotly_chart(
+            gauge,
+            use_container_width=True,
+            key="heart_gauge"
+        )
 
-.icon-green{
-color:#00C853;
-font-size:35px;
-margin-right:10px;
-}
 
-.icon-orange{
-color:#FF9800;
-font-size:35px;
-margin-right:10px;
-}
+        # ---------------------------------------------
+        # Pie Chart
+        # ---------------------------------------------
 
-.title{
-font-size:40px;
-font-weight:bold;
-color:#E63946;
-}
+        st.subheader("Probability Distribution")
 
-.subtitle{
-font-size:28px;
-font-weight:bold;
-color:#1D3557;
-}
+        pie = px.pie(
+            names=["Healthy", "Heart Disease"],
+            values=[
+                healthy_probability,
+                heart_probability
+            ],
+            hole=0.55,
+            title="Prediction Probability"
+        )
 
-</style>
-""", unsafe_allow_html=True)
-st.markdown("""
+        pie.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            font_color="white"
+        )
 
-- 🚶 Walk 30 minutes daily
+        st.plotly_chart(
+            pie,
+            use_container_width=True,
+            key="heart_pie"
+        )
 
-- 🥗 Eat healthy food
 
-- 🚭 Stop Smoking
+        # ---------------------------------------------
+        # Radar Chart
+        # ---------------------------------------------
 
-- 🧂 Reduce Salt
+        st.subheader("Patient Health Indicators")
 
-- 💤 Sleep 8 Hours
+        radar_categories = [
+            "Age",
+            "Blood Pressure",
+            "Cholesterol",
+            "Heart Rate",
+            "Old Peak"
+        ]
 
-- 💧 Drink Water
+        radar_values = [
+            age / 100 * 100,
+            trestbps / 250 * 100,
+            chol / 600 * 100,
+            thalach / 220 * 100,
+            oldpeak / 10 * 100
+        ]
 
-- 🩺 Regular Medical Checkup
+        radar = go.Figure()
 
-""")
+        radar.add_trace(
+            go.Scatterpolar(
+                r=radar_values,
+                theta=radar_categories,
+                fill="toself",
+                name="Patient Indicators"
+            )
+        )
 
-# ==========================================================
-# TAB 2 Performance
-# ==========================================================
+        radar.update_layout(
+            polar=dict(
+                radialaxis=dict(
+                    visible=True,
+                    range=[0, 100]
+                )
+            ),
+            paper_bgcolor="rgba(0,0,0,0)",
+            font_color="white"
+        )
 
+        st.plotly_chart(
+            radar,
+            use_container_width=True,
+            key="heart_radar"
+        )
+
+
+        # ---------------------------------------------
+        # Bar Chart
+        # ---------------------------------------------
+
+        st.subheader("Patient Data Overview")
+
+        bar_data = pd.DataFrame({
+            "Feature": radar_categories,
+            "Normalized Value (%)": radar_values
+        })
+
+        bar = px.bar(
+            bar_data,
+            x="Feature",
+            y="Normalized Value (%)",
+            color="Feature",
+            title="Normalized Patient Indicators"
+        )
+
+        bar.update_layout(
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,0,0,0)",
+            font_color="white",
+            showlegend=False
+        )
+
+        st.plotly_chart(
+            bar,
+            use_container_width=True,
+            key="heart_bar"
+        )
+
+
+        # =================================================
+        # 10. PATIENT SUMMARY
+        # =================================================
+
+        st.subheader("👤 Patient Summary")
+
+        s1, s2, s3, s4 = st.columns(4)
+
+        s1.metric("Age", age)
+        s2.metric("Heart Rate", thalach)
+        s3.metric("Blood Pressure", trestbps)
+        s4.metric("Cholesterol", chol)
+
+
+        # =================================================
+        # 11. HEALTH RECOMMENDATIONS
+        # =================================================
+
+        st.markdown("---")
+
+        st.subheader("❤️ Health Recommendations")
+
+        st.write("""
+        - 🚶 Regular physical activity.
+        - 🥗 Maintain a balanced diet.
+        - 🚭 Avoid smoking.
+        - 🧂 Limit excessive salt intake.
+        - 💤 Maintain healthy sleep habits.
+        - 🩺 Follow up with a healthcare professional.
+        """)
+
+        st.warning(
+            "This application is an educational prediction tool, "
+            "not a medical diagnosis. Always consult a qualified "
+            "healthcare professional."
+        )
+
+
+# =====================================================
+# TAB 2: MODEL PERFORMANCE
+# =====================================================
 
 with tab2:
 
+    st.header("📊 Model Performance")
 
-    st.markdown("""
-<h2 class="subtitle">
-<i class="fa-solid fa-chart-line icon-blue"></i>
-Model Performance
-</h2>
-""", unsafe_allow_html=True)
-
-
-    c1,c2,c3 = st.columns(3)
-
+    c1, c2, c3 = st.columns(3)
 
     c1.metric(
-        "Model",
+        "Algorithm",
         "Decision Tree"
     )
-
 
     c2.metric(
         "Accuracy",
         "88%"
     )
 
-
     c3.metric(
         "F1 Score",
         "87%"
     )
 
+    st.markdown("---")
 
+    st.subheader("Model Information")
 
-    st.info(
-    """
-    Decision Tree was selected
-    after comparing several ML models:
+    st.info("""
+    The Decision Tree Classifier was selected
+    after comparing different Machine Learning algorithms.
+    
+    Models considered:
 
-    - KNN
-    - SVM
+    - K-Nearest Neighbors (KNN)
+    - Support Vector Machine (SVM)
     - Logistic Regression
-    - Decision Tree
+    - Decision Tree Classifier
+    """)
 
-    """
+    st.write(
+        "The displayed performance values should match "
+        "the actual evaluation results from model training."
     )
 
 
-
-# ==========================================================
-# TAB 3 About
-# ==========================================================
-
+# =====================================================
+# TAB 3: ABOUT PROJECT
+# =====================================================
 
 with tab3:
 
+    st.header("ℹ️ About Heart Disease Prediction AI")
+
+    st.write("""
+    This project uses Machine Learning to predict
+    heart disease based on patient health information.
+    """)
+
+    st.subheader("Project Pipeline")
 
     st.markdown("""
-<h2 class="subtitle">
-<i class="fa-solid fa-circle-info icon-green"></i>
-About Project
-</h2>
-""", unsafe_allow_html=True)
+    1. Dataset Collection
+    2. Data Cleaning
+    3. Exploratory Data Analysis (EDA)
+    4. Feature Engineering
+    5. Model Training
+    6. Model Evaluation
+    7. Model Deployment using Streamlit
+    """)
+
+    st.subheader("Technologies Used")
+
+    st.write("""
+    - Python
+    - Pandas
+    - Scikit-Learn
+    - Joblib
+    - Plotly
+    - Streamlit
+    """)
 
 
-    st.write(
-    """
-    This project applies Machine Learning
-    techniques to predict heart disease.
+# =====================================================
+# 12. ANIMATED FOOTER
+# =====================================================
 
-    Pipeline:
-
-    Dataset
-    ↓
-    Data Cleaning
-    ↓
-    EDA
-    ↓
-    Feature Engineering
-    ↓
-    Model Training
-    ↓
-    Deployment using Streamlit
-
-
-    Developed using:
-
-    Python
-    Scikit-Learn
-    Streamlit
-
-    """
-    )
-
-
-
-st.divider()
-st.markdown("""
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-
-.icon-red{
-color:#ff4b4b;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-blue{
-color:#2196F3;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-green{
-color:#00C853;
-font-size:35px;
-margin-right:10px;
-}
-
-.icon-orange{
-color:#FF9800;
-font-size:35px;
-margin-right:10px;
-}
-
-.title{
-font-size:40px;
-font-weight:bold;
-color:#E63946;
-}
-
-.subtitle{
-font-size:28px;
-font-weight:bold;
-color:#1D3557;
-}
-
-</style>
-""", unsafe_allow_html=True)
 st.markdown("---")
 
 st.markdown("""
+<div class="footer-box">
 
-<center>
+    <div class="footer-heart">❤️</div>
 
-<h4>
-❤️ Heart Disease Prediction System
-</h4>
+    <h2 style="color:white;">
+        Heart Disease Prediction AI
+    </h2>
 
-Developed By
+    <p class="footer-subtitle">
+        DESIGNED & DEVELOPED BY
+    </p>
 
-<b>Amr Mahmoud</b>
+    <div class="footer-name">
+        Amr Mahmoud
+    </div>
 
-<br><br>
+    <p class="footer-tech">
+        Python &nbsp; • &nbsp;
+        Machine Learning &nbsp; • &nbsp;
+        Streamlit &nbsp; • &nbsp;
+        Plotly
+    </p>
 
-Python • Streamlit • Plotly • Scikit-Learn
+    <p style="color:#e0f2fe;">
+        Turning Data Into Intelligent Decisions
+    </p>
 
-</center>
+</div>
+""", unsafe_allow_html=True)
 
-""",unsafe_allow_html=True)
-st.caption(
-"Developed by Amr Mahmoud ❤️"
-)
+st.caption("© Heart Disease Prediction AI | Developed by Amr Mahmoud")

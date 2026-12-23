@@ -679,7 +679,8 @@ for i in range(100):
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            use_container_width=True,
+            key="gauge_chart"
         )
 
         pie=px.pie(
@@ -701,9 +702,9 @@ for i in range(100):
         )
 
         st.plotly_chart(
-        fig,
+        pie,
         use_container_width=True,
-        key="gauge_chart"
+        key="pie_chart"
         )
 
         radar=go.Figure()
@@ -727,9 +728,10 @@ for i in range(100):
 
         )
 
-        st.plotly_chart(
+       st.plotly_chart(
         radar,
-        use_container_width=True
+        use_container_width=True,
+        key="radar_chart"
         )   
         # Patient Chart
 

@@ -677,105 +677,33 @@ for i in range(100):
         ))
 
 
-        st.plotly_chart(
-            fig,
-            use_container_width=True,
-            key="gauge_chart"
-        )
+# Gauge Chart
+st.plotly_chart(
+    fig,
+    use_container_width=True,
+    key="prediction_gauge_unique"
+)
 
-        pie=px.pie(
+# Pie Chart
+st.plotly_chart(
+    pie,
+    use_container_width=True,
+    key="prediction_pie_unique"
+)
 
-        values=[
-        healthy_probability,
-        heart_probability
-        ] ,
+# Radar Chart
+st.plotly_chart(
+    radar,
+    use_container_width=True,
+    key="prediction_radar_unique"
+)
 
-        names=[
-        "Healthy",
-        "Heart Disease"
-        ],
-
-        hole=0.6,
-
-        title="Prediction Probability"
-
-        )
-
-        st.plotly_chart(
-            pie,
-            use_container_width=True,
-            key="pie_chart"
-        )
-
-        radar=go.Figure()
-
-        radar.add_trace(
-
-        go.Scatterpolar(
-
-        r=[age,thalach,chol,trestbps],
-
-        theta=[
-        'Age',
-        'Heart Rate',
-        'Cholesterol',
-        'Blood Pressure'
-        ],
-
-        fill='toself'
-
-        )
-
-        )
-
-        st.plotly_chart(
-            radar,
-            use_container_width=True,
-            key="radar_chart"
-        )   
-        # Patient Chart
-
-
-        chart = pd.DataFrame({
-
-        "Feature":[
-        "Age",
-        "Heart Rate",
-        "Cholesterol",
-        "Blood Pressure"
-        ],
-
-
-        "Value":[
-        age,
-        thalach,
-        chol,
-        trestbps
-        ]
-
-        })
-
-
-
-        fig2 = px.bar(
-
-            chart,
-
-            x="Feature",
-
-            y="Value",
-
-            title="Patient Health Indicators"
-
-        )
-
-
-        
-        st.plotly_chart(
-        fig2,
-        use_container_width=True,
-        key="bar_chart"
-        )
+# Bar Chart
+st.plotly_chart(
+    fig2,
+    use_container_width=True,
+    key="prediction_bar_unique"
+)
 
         st.info(f"""
 

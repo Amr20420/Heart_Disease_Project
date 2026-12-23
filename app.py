@@ -900,7 +900,5 @@ AMR MAHMOUD
 
 """, unsafe_allow_html=True)
 
-</div>
-""", unsafe_allow_html=True)
 
 st.caption("© Heart Disease Prediction AI | Developed by Amr Mahmoud")

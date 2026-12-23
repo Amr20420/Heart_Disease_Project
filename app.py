@@ -732,7 +732,7 @@ for i in range(100):
             radar,
             use_container_width=True,
             key="radar_chart"
-        )   
+       )   
         # Patient Chart
 
 

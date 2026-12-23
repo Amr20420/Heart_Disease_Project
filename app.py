@@ -24,25 +24,17 @@ st.set_page_config(
 st.markdown("""
 <style>
 
-/* Main Background */
-
 .stApp {
     background: linear-gradient(135deg, #0f172a, #172554, #0f172a);
 }
-
-/* General Text */
 
 h1, h2, h3, h4, p, label {
     color: white !important;
 }
 
-/* Sidebar */
-
 [data-testid="stSidebar"] {
     background: #111827;
 }
-
-/* Metrics */
 
 [data-testid="stMetric"] {
     background: #1e293b;
@@ -50,8 +42,6 @@ h1, h2, h3, h4, p, label {
     border-radius: 15px;
     border: 1px solid #334155;
 }
-
-/* Buttons */
 
 .stButton > button {
     width: 100%;
@@ -69,8 +59,6 @@ h1, h2, h3, h4, p, label {
     transform: scale(1.03);
     box-shadow: 0 0 20px #06b6d4;
 }
-
-/* Header */
 
 .hero {
     padding: 35px;
@@ -92,20 +80,12 @@ h1, h2, h3, h4, p, label {
     font-size: 18px;
 }
 
-/* Footer Animation */
-
 .footer-box {
     margin-top: 30px;
     padding: 35px 15px;
     text-align: center;
     border-radius: 20px;
-    background: linear-gradient(
-        -45deg,
-        #0f172a,
-        #1d4ed8,
-        #7c3aed,
-        #0891b2
-    );
+    background: linear-gradient(-45deg, #0f172a, #1d4ed8, #7c3aed, #0891b2);
     background-size: 400% 400%;
     animation: gradientMove 8s ease infinite;
     border: 1px solid rgba(255,255,255,0.2);
@@ -157,8 +137,6 @@ h1, h2, h3, h4, p, label {
     50% { transform: translateY(-8px); }
 }
 
-/* Divider */
-
 hr {
     border-color: #334155;
 }
@@ -191,23 +169,23 @@ except Exception as e:
 
 with st.sidebar:
 
-    st.title("❤️ Heart AI")
+    st.markdown(
+        "<h1 style='text-align:center;'>❤️ Heart AI</h1>",
+        unsafe_allow_html=True
+    )
 
     st.markdown("---")
 
     st.subheader("About Project")
 
     st.write(
-        """
-        An AI-powered system that predicts
-        heart disease risk using Machine Learning.
-        """
+        "An AI-powered system that predicts heart disease "
+        "risk using Machine Learning."
     )
 
     st.markdown("---")
 
     st.success("Model: Decision Tree Classifier")
-
     st.info("Dataset: Heart Disease Dataset")
 
     st.markdown("---")
@@ -235,20 +213,11 @@ with st.sidebar:
 
 st.markdown("""
 <div class="hero">
-
     <h1>❤️ Heart Disease Prediction AI</h1>
-
-    <p>
-        Machine Learning Based Clinical Decision Support System
-    </p>
-
-    <p>
-        Predict Heart Disease Risk with Artificial Intelligence
-    </p>
-
+    <p>Machine Learning Based Clinical Decision Support System</p>
+    <p>Predict Heart Disease Risk with Artificial Intelligence</p>
 </div>
 """, unsafe_allow_html=True)
-
 
 st.write("")
 
@@ -263,7 +232,6 @@ m1.metric("Dataset", "1025 Records")
 m2.metric("Features", "21")
 m3.metric("Model Accuracy", "88%")
 m4.metric("Algorithm", "Decision Tree")
-
 
 st.markdown("---")
 
@@ -286,113 +254,79 @@ tab1, tab2, tab3 = st.tabs([
 with tab1:
 
     st.header("👨‍⚕️ Patient Information")
-
-    st.write(
-        "Enter the patient's medical information below."
-    )
+    st.write("Enter the patient's medical information below.")
 
     col1, col2 = st.columns(2)
-
-    # -----------------------------
-    # Patient Inputs - Column 1
-    # -----------------------------
 
     with col1:
 
         age = st.number_input(
-            "Age",
-            min_value=20,
-            max_value=100,
-            value=50
+            "Age", min_value=20, max_value=100, value=50
         )
 
         sex = st.selectbox(
-            "Sex",
-            ["Female", "Male"]
+            "Sex", ["Female", "Male"]
         )
 
         trestbps = st.number_input(
             "Resting Blood Pressure",
-            min_value=80,
-            max_value=250,
-            value=120
+            min_value=80, max_value=250, value=120
         )
 
         chol = st.number_input(
             "Cholesterol",
-            min_value=100,
-            max_value=600,
-            value=200
+            min_value=100, max_value=600, value=200
         )
 
         fbs = st.selectbox(
-            "Fasting Blood Sugar > 120",
-            [0, 1]
+            "Fasting Blood Sugar > 120", [0, 1]
         )
 
         thalach = st.number_input(
             "Maximum Heart Rate",
-            min_value=60,
-            max_value=220,
-            value=150
+            min_value=60, max_value=220, value=150
         )
-
-    # -----------------------------
-    # Patient Inputs - Column 2
-    # -----------------------------
 
     with col2:
 
         exang = st.selectbox(
-            "Exercise Induced Angina",
-            [0, 1]
+            "Exercise Induced Angina", [0, 1]
         )
 
         oldpeak = st.number_input(
             "Old Peak",
-            min_value=0.0,
-            max_value=10.0,
-            value=1.0
+            min_value=0.0, max_value=10.0, value=1.0
         )
 
         ca = st.selectbox(
-            "Number of Major Vessels",
-            [0, 1, 2, 3]
+            "Number of Major Vessels", [0, 1, 2, 3]
         )
 
         cp = st.selectbox(
-            "Chest Pain Type",
-            [0, 1, 2, 3]
+            "Chest Pain Type", [0, 1, 2, 3]
         )
 
         restecg = st.selectbox(
-            "Rest ECG",
-            [0, 1, 2]
+            "Rest ECG", [0, 1, 2]
         )
 
         slope = st.selectbox(
-            "Slope",
-            [0, 1, 2]
+            "Slope", [0, 1, 2]
         )
 
         thal = st.selectbox(
-            "Thal",
-            [0, 1, 2, 3]
+            "Thal", [0, 1, 2, 3]
         )
-
 
     st.markdown("---")
 
-
     # =================================================
-    # 8. PREDICTION BUTTON
+    # 8. PREDICTION
     # =================================================
 
     if st.button("🔍 Analyze Patient & Predict"):
 
-        # ---------------------------------------------
         # Encoding
-        # ---------------------------------------------
 
         cp_1 = 1 if cp == 1 else 0
         cp_2 = 1 if cp == 2 else 0
@@ -408,19 +342,12 @@ with tab1:
         thal_2 = 1 if thal == 2 else 0
         thal_3 = 1 if thal == 3 else 0
 
-
-        # ---------------------------------------------
         # Feature Engineering
-        # ---------------------------------------------
 
         chol_bp_ratio = chol / trestbps
-
         heart_rate_age_ratio = thalach / age
 
-
-        # ---------------------------------------------
         # Prepare Input Data
-        # ---------------------------------------------
 
         input_data = pd.DataFrame([{
 
@@ -453,82 +380,58 @@ with tab1:
 
         }])
 
-
-        # ---------------------------------------------
         # Model Prediction
-        # ---------------------------------------------
 
-        with st.spinner("Analyzing Patient Data..."):
+        try:
 
-            prediction = model.predict(input_data)
+            with st.spinner("Analyzing Patient Data..."):
 
-            probability = model.predict_proba(input_data)
+                prediction = model.predict(input_data)
+                probability = model.predict_proba(input_data)
 
-            # Get the correct probability column
-            classes = list(model.classes_)
+                classes = list(model.classes_)
 
-            heart_index = classes.index(1)
-            healthy_index = classes.index(0)
+                heart_index = classes.index(1)
+                healthy_index = classes.index(0)
 
-            heart_probability = (
-                probability[0][heart_index] * 100
-            )
+                heart_probability = probability[0][heart_index] * 100
+                healthy_probability = probability[0][healthy_index] * 100
 
-            healthy_probability = (
-                probability[0][healthy_index] * 100
-            )
+        except Exception as e:
 
+            st.error("Prediction failed. Check the model features and input format.")
+            st.exception(e)
+            st.stop()
 
         # =================================================
         # 9. PREDICTION RESULTS
         # =================================================
 
         st.markdown("---")
-
         st.header("📊 Prediction Results")
-
-
-        # Probability Cards
 
         st.subheader("Prediction Probability")
 
         c1, c2 = st.columns(2)
 
         with c1:
-
-            st.metric(
-                "Healthy",
-                f"{healthy_probability:.2f}%"
-            )
+            st.metric("Healthy", f"{healthy_probability:.2f}%")
 
         with c2:
+            st.metric("Heart Disease", f"{heart_probability:.2f}%")
 
-            st.metric(
-                "Heart Disease",
-                f"{heart_probability:.2f}%"
-            )
-
-
-        # ---------------------------------------------
         # Risk Indicator
-        # ---------------------------------------------
 
         if prediction[0] == 1:
-
             st.error(
                 "⚠️ The model predicts a positive result for heart disease."
             )
-
         else:
-
             st.success(
                 "✅ The model predicts a negative result for heart disease."
             )
 
-
-        # ---------------------------------------------
         # Gauge Chart
-        # ---------------------------------------------
 
         st.subheader("❤️ Heart Disease Risk Gauge")
 
@@ -537,29 +440,14 @@ with tab1:
                 mode="gauge+number",
                 value=heart_probability,
                 number={"suffix": "%"},
-                title={
-                    "text": "Model Predicted Probability"
-                },
+                title={"text": "Model Predicted Probability"},
                 gauge={
-                    "axis": {
-                        "range": [0, 100]
-                    },
-                    "bar": {
-                        "color": "#06b6d4"
-                    },
+                    "axis": {"range": [0, 100]},
+                    "bar": {"color": "#06b6d4"},
                     "steps": [
-                        {
-                            "range": [0, 30],
-                            "color": "#14532d"
-                        },
-                        {
-                            "range": [30, 70],
-                            "color": "#854d0e"
-                        },
-                        {
-                            "range": [70, 100],
-                            "color": "#7f1d1d"
-                        }
+                        {"range": [0, 30], "color": "#14532d"},
+                        {"range": [30, 70], "color": "#854d0e"},
+                        {"range": [70, 100], "color": "#7f1d1d"}
                     ]
                 }
             )
@@ -572,24 +460,16 @@ with tab1:
         )
 
         st.plotly_chart(
-            gauge,
-            use_container_width=True,
-            key="heart_gauge"
+            gauge, use_container_width=True, key="heart_gauge"
         )
 
-
-        # ---------------------------------------------
         # Pie Chart
-        # ---------------------------------------------
 
         st.subheader("Probability Distribution")
 
         pie = px.pie(
             names=["Healthy", "Heart Disease"],
-            values=[
-                healthy_probability,
-                heart_probability
-            ],
+            values=[healthy_probability, heart_probability],
             hole=0.55,
             title="Prediction Probability"
         )
@@ -600,15 +480,10 @@ with tab1:
         )
 
         st.plotly_chart(
-            pie,
-            use_container_width=True,
-            key="heart_pie"
+            pie, use_container_width=True, key="heart_pie"
         )
 
-
-        # ---------------------------------------------
         # Radar Chart
-        # ---------------------------------------------
 
         st.subheader("Patient Health Indicators")
 
@@ -621,7 +496,7 @@ with tab1:
         ]
 
         radar_values = [
-            age / 100 * 100,
+            age,
             trestbps / 250 * 100,
             chol / 600 * 100,
             thalach / 220 * 100,
@@ -641,25 +516,17 @@ with tab1:
 
         radar.update_layout(
             polar=dict(
-                radialaxis=dict(
-                    visible=True,
-                    range=[0, 100]
-                )
+                radialaxis=dict(visible=True, range=[0, 100])
             ),
             paper_bgcolor="rgba(0,0,0,0)",
             font_color="white"
         )
 
         st.plotly_chart(
-            radar,
-            use_container_width=True,
-            key="heart_radar"
+            radar, use_container_width=True, key="heart_radar"
         )
 
-
-        # ---------------------------------------------
         # Bar Chart
-        # ---------------------------------------------
 
         st.subheader("Patient Data Overview")
 
@@ -684,11 +551,8 @@ with tab1:
         )
 
         st.plotly_chart(
-            bar,
-            use_container_width=True,
-            key="heart_bar"
+            bar, use_container_width=True, key="heart_bar"
         )
-
 
         # =================================================
         # 10. PATIENT SUMMARY
@@ -703,13 +567,11 @@ with tab1:
         s3.metric("Blood Pressure", trestbps)
         s4.metric("Cholesterol", chol)
 
-
         # =================================================
         # 11. HEALTH RECOMMENDATIONS
         # =================================================
 
         st.markdown("---")
-
         st.subheader("❤️ Health Recommendations")
 
         st.write("""
@@ -738,20 +600,9 @@ with tab2:
 
     c1, c2, c3 = st.columns(3)
 
-    c1.metric(
-        "Algorithm",
-        "Decision Tree"
-    )
-
-    c2.metric(
-        "Accuracy",
-        "88%"
-    )
-
-    c3.metric(
-        "F1 Score",
-        "87%"
-    )
+    c1.metric("Algorithm", "Decision Tree")
+    c2.metric("Accuracy", "88%")
+    c3.metric("F1 Score", "87%")
 
     st.markdown("---")
 
@@ -760,7 +611,7 @@ with tab2:
     st.info("""
     The Decision Tree Classifier was selected
     after comparing different Machine Learning algorithms.
-    
+
     Models considered:
 
     - K-Nearest Neighbors (KNN)

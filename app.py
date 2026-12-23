@@ -967,7 +967,7 @@ with tab3:
 # 13. ANIMATED FOOTER
 # =====================================================
 
-st.markdown("""
+footer_html = """
 <div class="credit-card">
 
     <div class="developer-icon">
@@ -1003,4 +1003,6 @@ st.markdown("""
     </div>
 
 </div>
-""", unsafe_allow_html=True)
+"""
+
+st.html(footer_html)

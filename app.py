@@ -1017,13 +1017,6 @@ AMR MAHMOUD
 
 </div>
 
-<div class="footerText">
-
-❤️ Crafted with Passion & Innovation ❤️
-
-<br><br>
-
-
 
 <div class="footer-text">
         ❤️ Crafted with Passion & Innovation ❤️

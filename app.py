@@ -221,19 +221,14 @@ with st.sidebar:
 # 6. HERO HEADER
 # =====================================================
 
-st.markdown("""
-<style>
 
+hero_html = """
+<style>
 .hero-container {
     padding: 50px 20px;
     text-align: center;
     border-radius: 25px;
-    background: linear-gradient(
-        120deg,
-        #1d4ed8,
-        #0891b2,
-        #7c3aed
-    );
+    background: linear-gradient(120deg,#1d4ed8,#0891b2,#7c3aed);
     background-size: 200% 200%;
     animation: gradientMove 6s ease infinite;
     box-shadow: 0 0 35px rgba(6,182,212,.3);
@@ -241,22 +236,26 @@ st.markdown("""
 }
 
 .hero-container .hero-title {
-    color: white !important;
+    color: white;
     font-size: 42px;
     font-weight: 900;
     margin-bottom: 18px;
 }
 
 .hero-container .hero-subtitle {
-    color: #e0f2fe !important;
+    color: #e0f2fe;
     font-size: 18px;
     margin: 8px 0;
 }
 
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
 </style>
 
 <div class="hero-container">
-
     <h1 class="hero-title">
         ❤️ Heart Disease Prediction AI
     </h1>
@@ -268,12 +267,12 @@ st.markdown("""
     <p class="hero-subtitle">
         Predict Heart Disease Risk with Artificial Intelligence
     </p>
-
 </div>
-""", unsafe_allow_html=True)
+"""
+
+st.html(hero_html)
 
 st.write("")
-
 
 # =====================================================
 # 7. APPLICATION TABS

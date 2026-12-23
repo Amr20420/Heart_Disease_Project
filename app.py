@@ -728,11 +728,11 @@ for i in range(100):
 
         )
 
-       st.plotly_chart(
+        st.plotly_chart(
             radar,
             use_container_width=True,
             key="radar_chart"
-       )   
+        )   
         # Patient Chart
 
 

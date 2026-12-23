@@ -7,6 +7,7 @@ import plotly.graph_objects as go
 from pathlib import Path
 
 
+# =====================================================
 # 1. PAGE CONFIGURATION
 # =====================================================
 
@@ -20,8 +21,6 @@ st.set_page_config(
 # =====================================================
 # 2. MODEL PATH
 # =====================================================
-
-# Automatically locate the model in the same folder as app.py
 
 MODEL_PATH = Path(__file__).parent / "heart_model.pkl"
 
@@ -69,6 +68,8 @@ h1, h2, h3, h4, p, label {
     box-shadow: 0 0 20px #06b6d4;
 }
 
+/* HERO SECTION */
+
 .hero {
     padding: 35px;
     text-align: center;
@@ -88,6 +89,8 @@ h1, h2, h3, h4, p, label {
     color: #e0f2fe !important;
     font-size: 18px;
 }
+
+/* ANIMATIONS */
 
 @keyframes gradientMove {
     0% { background-position: 0% 50%; }
@@ -112,6 +115,8 @@ h1, h2, h3, h4, p, label {
     50% { text-shadow: 0 0 20px white, 0 0 45px #38BDF8; }
     100% { text-shadow: 0 0 10px #38BDF8, 0 0 20px #2563EB; }
 }
+
+/* FOOTER CARD */
 
 .credit-card {
     margin-top: 80px;
@@ -138,6 +143,7 @@ h1, h2, h3, h4, p, label {
     top: -180px;
     right: -120px;
     border-radius: 50%;
+    pointer-events: none;
 }
 
 .credit-card::after {
@@ -151,28 +157,49 @@ h1, h2, h3, h4, p, label {
     bottom: -140px;
     left: -120px;
     border-radius: 50%;
+    pointer-events: none;
+}
+
+.developer-icon {
+    font-size: 70px;
+    position: relative;
+    z-index: 1;
+}
+
+.developer-label {
+    font-size: 22px;
+    color: #94A3B8 !important;
+    letter-spacing: 3px;
+    position: relative;
+    z-index: 1;
 }
 
 .name {
     font-size: 62px;
     font-weight: 900;
     letter-spacing: 5px;
-    color: white;
+    color: white !important;
     animation: textGlow 3s infinite;
     margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
 }
 
 .role {
     font-size: 28px;
     font-weight: 600;
-    color: #E2E8F0;
+    color: #E2E8F0 !important;
+    position: relative;
+    z-index: 1;
 }
 
 .tag {
     margin-top: 25px;
     font-size: 22px;
-    color: white;
+    color: white !important;
     letter-spacing: 2px;
+    position: relative;
+    z-index: 1;
 }
 
 .line {
@@ -181,16 +208,44 @@ h1, h2, h3, h4, p, label {
     margin: 20px auto 25px;
     background: linear-gradient(90deg,#38BDF8,#2563EB,#06B6D4);
     border-radius: 20px;
+    position: relative;
+    z-index: 1;
 }
 
 .footerText {
     font-size: 18px;
-    color: #CBD5E1;
+    color: #CBD5E1 !important;
     margin-top: 25px;
+    position: relative;
+    z-index: 1;
 }
 
 hr {
     border-color: #334155;
+}
+
+@media (max-width: 768px) {
+    .credit-card {
+        padding: 30px 15px;
+    }
+
+    .name {
+        font-size: 34px;
+        letter-spacing: 2px;
+    }
+
+    .role {
+        font-size: 21px;
+    }
+
+    .tag {
+        font-size: 15px;
+        letter-spacing: 0;
+    }
+
+    .footerText {
+        font-size: 15px;
+    }
 }
 
 </style>
@@ -219,7 +274,9 @@ try:
     MODEL_NAME = type(model).__name__
 
     MODEL_FEATURES = getattr(
-        model, "feature_names_in_", None
+        model,
+        "feature_names_in_",
+        None
     )
 
 except Exception as e:
@@ -911,14 +968,13 @@ with tab3:
 # =====================================================
 
 st.markdown("""
-
 <div class="credit-card">
 
-    <div style="font-size:70px;">
+    <div class="developer-icon">
         👨‍💻
     </div>
 
-    <div style="font-size:22px;color:#94A3B8;letter-spacing:3px;">
+    <div class="developer-label">
         DEVELOPED BY
     </div>
 
@@ -947,10 +1003,4 @@ st.markdown("""
     </div>
 
 </div>
-
 """, unsafe_allow_html=True)
-
-
-st.caption(
-    "© Heart Disease Prediction AI | Developed by Amr Mahmoud"
-)

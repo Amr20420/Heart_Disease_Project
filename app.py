@@ -11,11 +11,17 @@ from pathlib import Path
 # 1. PAGE CONFIGURATION
 # =====================================================
 
-st.set_page_config(
-    page_title="Heart Disease Prediction AI",
-    page_icon="❤️",
-    layout="wide"
-)
+st.markdown("""
+<div class="hero">
+
+    <h1>❤️ Heart Disease Prediction AI</h1>
+
+    <p>Machine Learning Based Clinical Decision Support System</p>
+
+    <p>Predict Heart Disease Risk with Artificial Intelligence</p>
+
+</div>
+""", unsafe_allow_html=True)
 
 
 # =====================================================

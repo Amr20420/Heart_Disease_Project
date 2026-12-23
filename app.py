@@ -1026,15 +1026,14 @@ AMR MAHMOUD
 
 © 2026 FitAI Coach
 
-</div>
 
-    <div class="footer-text">
+<div class="footer-text">
         ❤️ Crafted with Passion & Innovation ❤️
         <br><br>
         © 2026 Heart Disease Prediction AI
-    </div>
-
 </div>
+
+
 """, unsafe_allow_html=True)
 
 

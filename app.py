@@ -1023,7 +1023,6 @@ AMR MAHMOUD
 
 <br><br>
 
-© 2026 FitAI Coach
 
 
 <div class="footer-text">
